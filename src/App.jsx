@@ -13,6 +13,7 @@ import {
   FrameCorners,
   Text
 } from '@arwes/react';
+import { FrameCorners as FrameSVGCorners, useFrameAssembler } from '@arwes/react-frames';
 import { createAppTheme, createAppStylesBaseline } from './theme';
 import { createEffectIlluminatorSVG } from '@arwes/effects';
 import Portrait from './Joel_Mai_Bild_Quadrat.jpg';
@@ -67,6 +68,8 @@ const Background = () => (
 
 const Card = ({ title, children, onClick, id }) => {
   const bleeps = useBleeps();
+  const svgRef = useRef(null);
+  useFrameAssembler(svgRef);
 
   return (
     <Animator merge combine manager="stagger">
@@ -99,7 +102,7 @@ const Card = ({ title, children, onClick, id }) => {
       >
         <Animator>
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            <FrameCorners strokeWidth={2} />
+            <FrameSVGCorners elementRef={svgRef} strokeWidth={2} />
           </div>
         </Animator>
 
@@ -158,15 +161,29 @@ const Hero = () => (
         style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: theme.space(6), alignItems: 'center' }}
         animated={['fade', ['y', '2rem', 0]]}
       >
-        <div>
-          <Animator>
-            <Text as="h1">Joel Maximilian Mai</Text>
-          </Animator>
-          <Animator>
-            <Text as="p">Senior Full Stack Entwickler</Text>
-          </Animator>
-          <div style={{ marginTop: theme.space(4) }}>
-            <CTAButton href="#kontakt">Kontakt aufnehmen</CTAButton>
+        <div style={{ position: 'relative', padding: theme.space(6) }}>
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              clipPath: 'polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%)',
+              background: 'linear-gradient(180deg, rgba(14,14,16,0.72), rgba(14,14,16,0.56))',
+              backdropFilter: 'blur(8px) saturate(115%)',
+              WebkitBackdropFilter: 'blur(8px) saturate(115%)',
+              pointerEvents: 'none',
+              zIndex: 0
+            }}
+          />
+          <div style={{ position: 'relative', zIndex: 1 }}>
+            <Animator>
+              <Text as="h1">Joel Maximilian Mai</Text>
+            </Animator>
+            <Animator>
+              <Text as="p">Senior Full Stack Entwickler</Text>
+            </Animator>
+            <div style={{ marginTop: theme.space(4) }}>
+              <CTAButton href="#kontakt">Kontakt aufnehmen</CTAButton>
+            </div>
           </div>
         </div>
 
