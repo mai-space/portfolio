@@ -66,6 +66,7 @@ export const createAppStylesBaseline = (theme) => ({
         '--arwes-frames-bg-color': 'transparent',
         '--arwes-frames-bg-filter': 'none',
         '--arwes-frames-line-color': '#FFBF80',
+        'scroll-behavior': 'smooth'
     },
     '.arwes-react-frames-framesvg': {
         '--arwes-frames-bg-color': 'transparent',
@@ -78,5 +79,56 @@ export const createAppStylesBaseline = (theme) => ({
     },
     '.arwes-react-frames-framesvg [data-name=line]': {
         color: theme.colors?.primary?.main?.(4) || '#ff9f40'
+    },
+    '.neo-btn': {
+        display: 'inline-block',
+        padding: theme.space([3, 5]),
+        color: 'inherit',
+        background: 'linear-gradient(180deg, rgba(14,14,16,0.72), rgba(14,14,16,0.56))',
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        clipPath: 'polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%)',
+        backdropFilter: 'blur(8px) saturate(115%)',
+        WebkitBackdropFilter: 'blur(8px) saturate(115%)',
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}, 0 0 12px 0 ${theme.colors.primary.deco(2)}`,
+        transition: 'box-shadow 200ms ease, border-color 200ms ease, transform 100ms ease',
+        textDecoration: 'none'
+    },
+    '.neo-btn:hover': {
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(0)}, 0 0 18px 2px ${theme.colors.primary.deco(1)}`,
+        borderColor: theme.colors.primary.deco(0)
+    },
+    '.neo-btn:focus-visible': {
+        outline: `2px dashed ${theme.colors.primary.main(4)}`,
+        outlineOffset: 2
+    },
+    '.neo-btn:active': {
+        transform: 'translateY(1px)'
+    },
+    '.chip-wrap': {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: theme.space(2)
+    },
+    '.neo-chip': {
+        display: 'inline-block',
+        padding: theme.space([1, 2]),
+        fontSize: '0.9rem',
+        lineHeight: 1.2,
+        color: 'inherit',
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        clipPath: 'polygon(10% 0%, 100% 0%, 100% 70%, 90% 100%, 0% 100%, 0% 30%)',
+        background: 'linear-gradient(180deg, rgba(14,14,16,0.64), rgba(14,14,16,0.48))',
+        backdropFilter: 'blur(6px) saturate(110%)',
+        WebkitBackdropFilter: 'blur(6px) saturate(110%)',
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}`,
+        transition: 'box-shadow 200ms ease, border-color 200ms ease'
+    },
+    '.neo-chip:hover': {
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(0)}, 0 0 8px 0 ${theme.colors.primary.deco(2)}`,
+        borderColor: theme.colors.primary.deco(0)
+    },
+    '.neo-chip:focus-visible': {
+        outline: `2px dashed ${theme.colors.primary.main(4)}`,
+        outlineOffset: 2
     }
 });

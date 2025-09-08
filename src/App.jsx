@@ -124,17 +124,10 @@ const CTAButton = ({ href, children }) => {
   const bleeps = useBleeps();
   return (
     <Animated
-      style={{
-        display: 'inline-block',
-        padding: theme.space([3, 5]),
-        borderRadius: 8,
-        border: `1px solid ${theme.colors.primary.deco(1)}`,
-        color: 'inherit'
-      }}
       animated={['fade', ['scale', 0.98, 1]]}
       onClick={() => bleeps.click?.play()}
     >
-      <a href={href} style={{ color: 'inherit' }}>{children}</a>
+      <a className="neo-btn" href={href} style={{ color: 'inherit' }}>{children}</a>
     </Animated>
   );
 };
@@ -175,6 +168,7 @@ const Hero = () => (
             }}
           />
           <div style={{ position: 'relative', zIndex: 1 }}>
+            <IlluminatorOverlay />
             <Animator>
               <Text as="h1">Joel Maximilian Mai</Text>
             </Animator>
@@ -253,6 +247,88 @@ const App = () => {
               <Hero />
 
               <section style={{ width: 'min(1100px, 100%)', margin: '0 auto' }}>
+                <Card id="ueber-mich" title="Über mich">
+                    <IlluminatorOverlay />
+                  Ich erfasse komplexe Zusammenhänge schnell und zerlege sie in klare, lösbare Schritte. Dabei behalte ich stets den Überblick über das große Ganze und sorge dafür, dass Projekte zielgerichtet und effizient umgesetzt werden. Neben meiner technischen Expertise lege ich Wert darauf, Kollegen zu unterstützen und Kunden verständlich durch den Entwicklungsprozess zu begleiten. Mein Anspruch ist es, Anwendungen nicht nur funktional, sondern auch durchdacht, nachhaltig und barrierefrei zu gestalten.
+                </Card>
+
+                <Card id="skills" title="Skills">
+                    <IlluminatorOverlay />
+                  <div className="chip-wrap">
+                    {['Git','PHP','JavaScript','TypeScript','SCSS','LESS','CSS','Fluid','Twig','Handlebars','HTML','Bash','Python','Kotlin','Java','SQL','NoSQL'].map(s => (
+                      <span key={s} className="neo-chip">{s}</span>
+                    ))}
+                  </div>
+                </Card>
+
+                <Card id="erfahrung" title="Erfahrung">
+                    <IlluminatorOverlay />
+                  <div style={{ display: 'grid', gap: theme.space(4) }}>
+                    <div>
+                      <strong>Senior Full Stack Entwickler</strong>
+                      <div>Shetani oHG, seit Mai 2025</div>
+                      <ul>
+                        <li>Leitung und Umsetzung komplexer TYPO3-Webseiten und React/Laravel-Applikationen</li>
+                        <li>Betreuung und Weiterentwicklung von Junior Entwicklern</li>
+                        <li>Technische und designorientierte Beratung von Kunden</li>
+                        <li>Entwicklung performanter, skalierbarer Lösungen mit Fokus auf moderne Webstandards</li>
+                        <li>
+                          <div>Technologien:</div>
+                          <div className="chip-wrap">
+                            {'React, Next.js, Laravel, TYPO3, MySQL, Postgres, MongoDB, Figma'.split(',').map(t => (
+                              <span key={t.trim()} className="neo-chip">{t.trim()}</span>
+                            ))}
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <strong>Junior Full Stack Entwickler</strong>
+                      <div>IW Medien GmbH, 2023 - Mai 2025</div>
+                      <ul>
+                        <li>Entwicklung und Wartung von Web-Projekten für Unternehmens- und Kunden Plattformen</li>
+                        <li>Umsetzung individueller PHP-Bibliotheken und TYPO3-Extensions mit Symfony und Extbase</li>
+                        <li>Implementierung von API-Schnittstellen und asynchronen Webanwendungen</li>
+                        <li>
+                          <div>Technologien:</div>
+                          <div className="chip-wrap">
+                            {'TypoScript, Symfony, Wordpress, Extbase, DevOps, TYPO3, Scrum, Kanban, Jira'.split(',').map(t => (
+                              <span key={t.trim()} className="neo-chip">{t.trim()}</span>
+                            ))}
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <strong>Werkstudent</strong>
+                      <div>IW Medien GmbH, 2020 - 2023</div>
+                      <ul>
+                        <li>Verantwortung für kleinere Webprojekte und Newsletter-Kampagnen</li>
+                        <li>Umsetzung von Webseiten und Features mit TYPO3, Fluid und SCSS</li>
+                        <li>Erste praktische Erfahrungen mit modernen Frameworks wie Vue.js</li>
+                        <li>
+                          <div>Technologien:</div>
+                          <div className="chip-wrap">
+                            {'TYPO3, Vue.js, MJML'.split(',').map(t => (
+                              <span key={t.trim()} className="neo-chip">{t.trim()}</span>
+                            ))}
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card id="ausbildung" title="Ausbildung">
+                    <IlluminatorOverlay />
+                  <ul>
+                    <li>Medieninformatik B.Sc. — Technische Hochschule Köln (2023), Note: 2,3</li>
+                    <li>Hochschulreife — Europagymnasium Kerpen (2016), Note: 2,3</li>
+                  </ul>
+                </Card>
+
                 <Card id="kontakt" title="Kontakt">
                   <IlluminatorOverlay />
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: theme.space(4) }}>
@@ -267,67 +343,6 @@ const App = () => {
                       <br />
                       50769 Köln
                     </address>
-                  </div>
-                </Card>
-
-                <Card id="ausbildung" title="Ausbildung">
-                    <IlluminatorOverlay />
-                  <ul>
-                    <li>Medieninformatik B.Sc. — Technische Hochschule Köln (2023), Note: 2,3</li>
-                    <li>Hochschulreife — Europagymnasium Kerpen (2016), Note: 2,3</li>
-                  </ul>
-                </Card>
-
-                <Card id="skills" title="Skills">
-                    <IlluminatorOverlay />
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: theme.space(2) }}>
-                    {['Git','PHP','JavaScript','TypeScript','SCSS','LESS','CSS','Fluid','Twig','Handlebars','HTML','Bash','Python','Kotlin','Java','SQL','NoSQL'].map(s => (
-                      <span key={s} style={{ padding: theme.space([1,2]), border: `1px solid ${theme.colors.primary.deco(1)}`, borderRadius: 6 }}>{s}</span>
-                    ))}
-                  </div>
-                </Card>
-
-                <Card id="ueber-mich" title="Über mich">
-                    <IlluminatorOverlay />
-                  Ich erfasse komplexe Zusammenhänge schnell und zerlege sie in klare, lösbare Schritte. Dabei behalte ich stets den Überblick über das große Ganze und sorge dafür, dass Projekte zielgerichtet und effizient umgesetzt werden. Neben meiner technischen Expertise lege ich Wert darauf, Kollegen zu unterstützen und Kunden verständlich durch den Entwicklungsprozess zu begleiten. Mein Anspruch ist es, Anwendungen nicht nur funktional, sondern auch durchdacht, nachhaltig und barrierefrei zu gestalten.
-                </Card>
-
-                <Card id="erfahrung" title="Erfahrung">
-                    <IlluminatorOverlay />
-                  <div style={{ display: 'grid', gap: theme.space(4) }}>
-                    <div>
-                      <strong>Senior Full Stack Entwickler</strong>
-                      <div>Shetani oHG, seit Mai 2025</div>
-                      <ul>
-                        <li>Leitung und Umsetzung komplexer TYPO3-Webseiten und React/Laravel-Applikationen</li>
-                        <li>Betreuung und Weiterentwicklung von Junior Entwicklern</li>
-                        <li>Technische und designorientierte Beratung von Kunden</li>
-                        <li>Entwicklung performanter, skalierbarer Lösungen mit Fokus auf moderne Webstandards</li>
-                        <li>Technologien: React, Next.js, Laravel, TYPO3, MySQL, Postgres, MongoDB, Figma</li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <strong>Junior Full Stack Entwickler</strong>
-                      <div>IW Medien GmbH, 2023 - Mai 2025</div>
-                      <ul>
-                        <li>Entwicklung und Wartung von Web-Projekten für Unternehmens- und Kunden Plattformen</li>
-                        <li>Umsetzung individueller PHP-Bibliotheken und TYPO3-Extensions mit Symfony und Extbase</li>
-                        <li>Implementierung von API-Schnittstellen und asynchronen Webanwendungen</li>
-                        <li>Technologien: TypoScript, Symfony, Wordpress, Extbase, DevOps, TYPO3, Scrum, Kanban, Jira</li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <strong>Werkstudent</strong>
-                      <div>IW Medien GmbH, 2020 - 2023</div>
-                      <ul>
-                        <li>Verantwortung für kleinere Webprojekte und Newsletter-Kampagnen</li>
-                        <li>Umsetzung von Webseiten und Features mit TYPO3, Fluid und SCSS</li>
-                        <li>Erste praktische Erfahrungen mit modernen Frameworks wie Vue.js</li>
-                        <li>Technologien: TYPO3, Vue.js, MJML</li>
-                      </ul>
-                    </div>
                   </div>
                 </Card>
               </section>
