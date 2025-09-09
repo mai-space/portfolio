@@ -214,10 +214,41 @@ export const createAppStylesBaseline = (theme) => ({
         border: `1px solid ${theme.colors.primary.deco(1)}`,
         boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}`
     },
+    '.multipass-card .mp-photo-frame::before': {
+        content: '""',
+        position: 'absolute',
+        inset: 0,
+        background: 'linear-gradient(180deg, rgba(255, 150, 64, 0.18), rgba(255, 120, 0, 0.12))',
+        mixBlendMode: 'screen',
+        opacity: 1,
+        pointerEvents: 'none',
+        transition: 'opacity 200ms ease'
+    },
+    '.multipass-card .mp-photo-frame::after': {
+        content: '""',
+        position: 'absolute',
+        inset: 0,
+        // subtle horizontal scanlines for VHS look
+        backgroundImage: 'repeating-linear-gradient(180deg, rgba(255, 140, 0, 0.10) 0 1px, rgba(0,0,0,0) 1px 3px)',
+        opacity: 0.45,
+        pointerEvents: 'none',
+        transition: 'opacity 200ms ease'
+    },
     '.multipass-card .mp-photo-frame img': {
         display: 'block',
         width: '100%',
-        height: 'auto'
+        height: 'auto',
+        filter: 'contrast(1.18) brightness(0.95) saturate(1.25) sepia(0.35) hue-rotate(-10deg) blur(0.2px)',
+        transition: 'filter 200ms ease'
+    },
+    '.multipass-card .mp-photo-frame:hover::before': {
+        opacity: 0
+    },
+    '.multipass-card .mp-photo-frame:hover::after': {
+        opacity: 0
+    },
+    '.multipass-card .mp-photo-frame:hover img': {
+        filter: 'none'
     },
 
     '.multipass-card .mp-info': {
