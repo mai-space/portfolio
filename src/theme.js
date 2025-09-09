@@ -100,7 +100,7 @@ export const createAppStylesBaseline = (theme) => ({
         color: 'inherit',
         background: 'linear-gradient(180deg, rgba(14,14,16,0.72), rgba(14,14,16,0.56))',
         border: `1px solid ${theme.colors.primary.deco(1)}`,
-        clipPath: 'polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%)',
+        borderRadius: 12,
         backdropFilter: 'blur(8px) saturate(115%)',
         WebkitBackdropFilter: 'blur(8px) saturate(115%)',
         boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}, 0 0 12px 0 ${theme.colors.primary.deco(2)}`,
@@ -125,12 +125,12 @@ export const createAppStylesBaseline = (theme) => ({
     },
     '.neo-chip': {
         display: 'inline-block',
-        padding: theme.space([1, 2]),
+        padding: theme.space([1, 3]),
         fontSize: '0.9rem',
         lineHeight: 1.2,
         color: 'inherit',
         border: `1px solid ${theme.colors.primary.deco(1)}`,
-        clipPath: 'polygon(10% 0%, 100% 0%, 100% 70%, 90% 100%, 0% 100%, 0% 30%)',
+        borderRadius: 9999,
         background: 'linear-gradient(180deg, rgba(14,14,16,0.64), rgba(14,14,16,0.48))',
         backdropFilter: 'blur(6px) saturate(110%)',
         WebkitBackdropFilter: 'blur(6px) saturate(110%)',
@@ -183,8 +183,9 @@ export const createAppStylesBaseline = (theme) => ({
     },
     '.multipass-card .mp-label': {
         fontFamily: "'Protomolecule', system-ui, sans-serif",
-        letterSpacing: '0.12em',
-        fontSize: '0.95rem'
+        letterSpacing: '0.16em',
+        fontSize: '1.35rem',
+        lineHeight: 1
     },
     '.multipass-card .mp-id': {
         fontSize: '0.9rem',
