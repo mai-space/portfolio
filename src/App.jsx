@@ -170,7 +170,7 @@ const Hero = () => (
           <div style={{ position: 'relative', zIndex: 1 }}>
             <IlluminatorOverlay />
             <Animator>
-              <Text as="h1">Joel Maximilian Mai</Text>
+              <Text as="h1">JoEL MaXiMILIAN MaI</Text>
             </Animator>
             <Animator>
               <Text as="p">Senior Full Stack Entwickler</Text>
@@ -247,12 +247,12 @@ const App = () => {
               <Hero />
 
               <section style={{ width: 'min(1100px, 100%)', margin: '0 auto' }}>
-                <Card id="ueber-mich" title="Über mich">
+                <Card id="ueber-mich" title="ÜBeR MICH">
                     <IlluminatorOverlay />
                   Ich erfasse komplexe Zusammenhänge schnell und zerlege sie in klare, lösbare Schritte. Dabei behalte ich stets den Überblick über das große Ganze und sorge dafür, dass Projekte zielgerichtet und effizient umgesetzt werden. Neben meiner technischen Expertise lege ich Wert darauf, Kollegen zu unterstützen und Kunden verständlich durch den Entwicklungsprozess zu begleiten. Mein Anspruch ist es, Anwendungen nicht nur funktional, sondern auch durchdacht, nachhaltig und barrierefrei zu gestalten.
                 </Card>
 
-                <Card id="skills" title="Skills">
+                <Card id="skills" title="SKiLLS">
                     <IlluminatorOverlay />
                   <div className="chip-wrap">
                     {['Git','PHP','JavaScript','TypeScript','SCSS','LESS','CSS','Fluid','Twig','Handlebars','HTML','Bash','Python','Kotlin','Java','SQL','NoSQL'].map(s => (
@@ -261,7 +261,7 @@ const App = () => {
                   </div>
                 </Card>
 
-                <Card id="erfahrung" title="Erfahrung">
+                <Card id="erfahrung" title="eRFAHRUNG">
                     <IlluminatorOverlay />
                   <div style={{ display: 'grid', gap: theme.space(4) }}>
                     <div>
@@ -321,7 +321,7 @@ const App = () => {
                   </div>
                 </Card>
 
-                <Card id="ausbildung" title="Ausbildung">
+                <Card id="ausbildung" title="aUSBILDUNG">
                     <IlluminatorOverlay />
                   <ul>
                     <li>Medieninformatik B.Sc. — Technische Hochschule Köln (2023), Note: 2,3</li>

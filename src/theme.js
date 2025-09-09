@@ -1,6 +1,10 @@
 // Local theme utilities to replace missing exports from @arwes/react in the current Arwes version.
 // These implementations are minimal and only cover the features used by src/App.jsx.
 
+// Import Protomolecule font assets so Vite can serve them and we can reference their URLs in @font-face.
+import ProtomoleculeWoff2 from './Protomolecule.woff2';
+import ProtomoleculeWoff from './Protomolecule.woff';
+
 // Simple helper to convert spacing tokens to CSS values.
 const space = (value) => {
     const toUnit = (v) => (typeof v === 'number' ? `${0.25 * v}rem` : String(v));
@@ -31,6 +35,13 @@ export const createAppTheme = () => {
 };
 
 export const createAppStylesBaseline = (theme) => ({
+    '@font-face': {
+        fontFamily: 'Protomolecule',
+        src: `url(${ProtomoleculeWoff2}) format('woff2'), url(${ProtomoleculeWoff}) format('woff')`,
+        fontWeight: 'normal',
+        fontStyle: 'normal',
+        fontDisplay: 'swap'
+    },
     '*, *::before, *::after': {
         boxSizing: 'border-box'
     },
@@ -50,6 +61,9 @@ export const createAppStylesBaseline = (theme) => ({
         textRendering: 'optimizeLegibility',
         WebkitFontSmoothing: 'antialiased',
         MozOsxFontSmoothing: 'grayscale'
+    },
+    'h1, h2, h3, h4': {
+        fontFamily: "'Protomolecule', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     },
     a: {
         color: theme.colors?.primary?.main?.(4) || '#ff9f40',
