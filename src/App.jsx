@@ -12,7 +12,6 @@ import {
   Animated,
   Text
 } from '@arwes/react';
-import { FrameCorners as FrameSVGCorners, useFrameAssembler } from '@arwes/react-frames';
 import { createAppTheme, createAppStylesBaseline } from './theme';
 import { createEffectIlluminatorSVG } from '@arwes/effects';
 import Portrait from './Joel_Mai_Bild_Quadrat.jpg';
@@ -67,8 +66,6 @@ const Background = () => (
 
 const Card = ({ title, children, onClick, id }) => {
   const bleeps = useBleeps();
-  const svgRef = useRef(null);
-  useFrameAssembler(svgRef);
 
   return (
     <Animator merge combine manager="stagger">
@@ -99,11 +96,6 @@ const Card = ({ title, children, onClick, id }) => {
           }
         }}
       >
-        <Animator>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            <FrameSVGCorners elementRef={svgRef} strokeWidth={2} />
-          </div>
-        </Animator>
 
         {title && (
           <Animator>
@@ -147,7 +139,7 @@ const Hero = () => {
           <div className="mp-header">
             <span className="mp-label">MULTIPASS</span>
             <div className="mp-chip" aria-hidden="true" />
-            <span className="mp-id">ID {idDate}</span>
+            <span className="mp-id">ID {idDate} | Köln Germany | Birthday: 19.07.1998</span>
           </div>
 
           <div className="mp-photo">
@@ -166,7 +158,7 @@ const Hero = () => {
 
             <div className="mp-meta">
               <span>LEVEL: S-9</span>
-              <span>REGION: DE-K</span>
+              <span>REGION: DE-NRW</span>
               <span>STATUS: ACTIVE</span>
             </div>
 

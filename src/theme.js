@@ -158,7 +158,6 @@ export const createAppStylesBaseline = (theme) => ({
         color: 'inherit',
         border: `1px solid ${theme.colors.primary.deco(1)}`,
         background: 'linear-gradient(180deg, rgba(14,14,16,0.82), rgba(14,14,16,0.62))',
-        clipPath: 'polygon(6% 0%, 100% 0, 100% 78%, 94% 100%, 0 100%, 0 22%)',
         backdropFilter: 'blur(10px) saturate(120%)',
         WebkitBackdropFilter: 'blur(10px) saturate(120%)',
         boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}, 0 0 22px 0 ${theme.colors.primary.deco(2)}`
