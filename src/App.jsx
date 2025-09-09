@@ -10,7 +10,6 @@ import {
   useBleeps,
   BleepsOnAnimator,
   Animated,
-  FrameCorners,
   Text
 } from '@arwes/react';
 import { FrameCorners as FrameSVGCorners, useFrameAssembler } from '@arwes/react-frames';
@@ -132,71 +131,58 @@ const CTAButton = ({ href, children }) => {
   );
 };
 
-const Hero = () => (
-  <section style={{
-    position: 'relative',
-    width: 'min(1100px, 100%)',
-    margin: '0 auto',
-    display: 'grid',
-    gridTemplateColumns: '1fr',
-    gap: theme.space(6)
-  }}>
-    <style>{`
-      @media (max-width: 900px) {
-        .hero-layout { grid-template-columns: 1fr !important; }
-        .hero-portrait { justify-self: start !important; max-width: 260px !important; }
-      }
-    `}</style>
-    <Animator merge combine manager="stagger">
-      <BleepsOnAnimator transitions={{ entering: 'intro' }} continuous />
-      <Animated
-        className="hero-layout"
-        style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: theme.space(6), alignItems: 'center' }}
-        animated={['fade', ['y', '2rem', 0]]}
-      >
-        <div style={{ position: 'relative', padding: theme.space(6) }}>
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              clipPath: 'polygon(8% 0%, 92% 0%, 100% 8%, 100% 92%, 92% 100%, 8% 100%, 0% 92%, 0% 8%)',
-              background: 'linear-gradient(180deg, rgba(14,14,16,0.72), rgba(14,14,16,0.56))',
-              backdropFilter: 'blur(8px) saturate(115%)',
-              WebkitBackdropFilter: 'blur(8px) saturate(115%)',
-              pointerEvents: 'none',
-              zIndex: 0
-            }}
-          />
-          <div style={{ position: 'relative', zIndex: 1 }}>
-            <IlluminatorOverlay />
-            <Animator>
-              <Text as="h1">JoEL MaXiMILIAN MaI</Text>
-            </Animator>
-            <Animator>
-              <Text as="p">Senior Full Stack Entwickler</Text>
-            </Animator>
-            <div style={{ marginTop: theme.space(4) }}>
-              <CTAButton href="#kontakt">Kontakt aufnehmen</CTAButton>
+const Hero = () => {
+  const today = new Date();
+  const idDate = today.toISOString().slice(0, 10); // YYYY-MM-DD
+  return (
+    <section style={{ position: 'relative', width: 'min(1100px, 100%)', margin: '0 auto' }}>
+      <Animator merge combine manager="stagger">
+        <BleepsOnAnimator transitions={{ entering: 'intro' }} continuous />
+        <Animated
+          className="multipass-card"
+          animated={['fade', ['y', '2rem', 0]]}
+        >
+          <IlluminatorOverlay />
+
+          <div className="mp-header">
+            <span className="mp-label">MULTIPASS</span>
+            <div className="mp-chip" aria-hidden="true" />
+            <span className="mp-id">ID {idDate}</span>
+          </div>
+
+          <div className="mp-photo">
+            <div className="mp-photo-frame">
+              <img src={Portrait} alt="Portrait von Joel Maximilian Mai" />
             </div>
           </div>
-        </div>
 
-        <div className="hero-portrait" style={{ position: 'relative', maxWidth: 360, justifySelf: 'end' }}>
-          <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden' }}>
-            <img
-              src={Portrait}
-              alt="Portrait von Joel Maximilian Mai"
-              style={{ width: '100%', height: 'auto', display: 'block' }}
-            />
+          <div className="mp-info">
+            <Animator>
+              <Text as="h1" className="mp-name">JoEL MaXiMILIAN MaI</Text>
+            </Animator>
+            <Animator>
+              <Text as="p" className="mp-role">Senior Full Stack Entwickler</Text>
+            </Animator>
+
+            <div className="mp-meta">
+              <span>LEVEL: S-9</span>
+              <span>REGION: DE-K</span>
+              <span>STATUS: ACTIVE</span>
+            </div>
+
+            <div className="mp-barcode" aria-hidden="true" />
           </div>
-          <div style={{ position: 'absolute', inset: -8, pointerEvents: 'none' }}>
-            <FrameCorners strokeWidth={2} />
+
+          <div className="mp-cta">
+            <CTAButton href="#kontakt">Kontakt aufnehmen</CTAButton>
           </div>
-        </div>
-      </Animated>
-    </Animator>
-  </section>
-);
+
+          <div className="mp-holo" aria-hidden="true" />
+        </Animated>
+      </Animator>
+    </section>
+  );
+};
 
 const IlluminatorOverlay = () => {
   const svgRef = useRef(null);

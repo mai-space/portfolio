@@ -144,5 +144,164 @@ export const createAppStylesBaseline = (theme) => ({
     '.neo-chip:focus-visible': {
         outline: `2px dashed ${theme.colors.primary.main(4)}`,
         outlineOffset: 2
+    },
+
+    /* Multipass (Fifth Element inspired) hero card */
+    '.multipass-card': {
+        position: 'relative',
+        display: 'grid',
+        gridTemplateColumns: 'minmax(220px, 320px) 1fr',
+        gridAutoRows: 'auto',
+        gap: theme.space(6),
+        width: '100%',
+        padding: theme.space(6),
+        color: 'inherit',
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        background: 'linear-gradient(180deg, rgba(14,14,16,0.82), rgba(14,14,16,0.62))',
+        clipPath: 'polygon(6% 0%, 100% 0, 100% 78%, 94% 100%, 0 100%, 0 22%)',
+        backdropFilter: 'blur(10px) saturate(120%)',
+        WebkitBackdropFilter: 'blur(10px) saturate(120%)',
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}, 0 0 22px 0 ${theme.colors.primary.deco(2)}`
+    },
+    '.multipass-card::before': {
+        content: '""',
+        position: 'absolute',
+        inset: 0,
+        background: `linear-gradient(90deg, transparent, ${theme.colors.primary.deco(2)}, transparent)`,
+        opacity: 0.08,
+        pointerEvents: 'none'
+    },
+
+    '.multipass-card .mp-header': {
+        gridColumn: '1 / -1',
+        display: 'grid',
+        gridTemplateColumns: 'auto 1fr auto',
+        alignItems: 'center',
+        gap: theme.space(3),
+        padding: theme.space([2, 3]),
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        background: `linear-gradient(180deg, ${theme.colors.primary.deco(1)}, transparent)`
+    },
+    '.multipass-card .mp-label': {
+        fontFamily: "'Protomolecule', system-ui, sans-serif",
+        letterSpacing: '0.12em',
+        fontSize: '0.95rem'
+    },
+    '.multipass-card .mp-id': {
+        fontSize: '0.9rem',
+        opacity: 0.9
+    },
+
+    '.multipass-card .mp-chip': {
+        justifySelf: 'center',
+        width: 56,
+        height: 38,
+        borderRadius: 6,
+        border: '1px solid hsla(42, 90%, 60%, 0.8)',
+        background: 'repeating-linear-gradient(90deg, hsla(43, 90%, 50%, 0.55) 0 6px, hsla(43, 90%, 40%, 0.55) 6px 12px)',
+        boxShadow: 'inset 0 0 0 2px hsla(43, 90%, 75%, 0.25), 0 0 12px hsla(28, 90%, 50%, 0.2)'
+    },
+
+    '.multipass-card .mp-photo': {
+        gridColumn: '1 / 2',
+        gridRow: '2 / span 2',
+        alignSelf: 'stretch'
+    },
+    '.multipass-card .mp-photo-frame': {
+        position: 'relative',
+        borderRadius: 12,
+        overflow: 'hidden',
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}`
+    },
+    '.multipass-card .mp-photo-frame img': {
+        display: 'block',
+        width: '100%',
+        height: 'auto'
+    },
+
+    '.multipass-card .mp-info': {
+        gridColumn: '2 / 3',
+        gridRow: '2 / 3',
+        display: 'grid',
+        gap: theme.space(3)
+    },
+    '.multipass-card .mp-name': {
+        margin: 0,
+        fontFamily: "'Protomolecule', system-ui, sans-serif",
+        letterSpacing: '0.08em',
+        fontSize: 'clamp(1.6rem, 4vw, 2.4rem)'
+    },
+    '.multipass-card .mp-role': {
+        margin: 0,
+        opacity: 0.9
+    },
+    '.multipass-card .mp-meta': {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: theme.space(2)
+    },
+    '.multipass-card .mp-meta span': {
+        display: 'inline-block',
+        padding: theme.space([1, 2]),
+        fontSize: '0.85rem',
+        lineHeight: 1.2,
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        background: 'linear-gradient(180deg, rgba(14,14,16,0.64), rgba(14,14,16,0.48))'
+    },
+
+    '.multipass-card .mp-barcode': {
+        height: 56,
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        backgroundImage: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.9) 0 2px, transparent 2px 4px, rgba(255,255,255,0.85) 4px 7px, transparent 7px 9px)',
+        opacity: 0.9
+    },
+
+    '.multipass-card .mp-cta': {
+        gridColumn: '2 / 3',
+        gridRow: '3 / 4',
+        justifySelf: 'end',
+        alignSelf: 'center'
+    },
+
+    '.multipass-card .mp-holo': {
+        position: 'absolute',
+        top: theme.space(3),
+        right: theme.space(3),
+        width: 120,
+        height: 120,
+        borderRadius: '50%',
+        background: 'conic-gradient(from 0deg, rgba(255,191,128,0.12), rgba(255,191,128,0.02), rgba(255,191,128,0.12))',
+        filter: 'blur(6px)',
+        animation: 'mp-spin 12s linear infinite',
+        pointerEvents: 'none'
+    },
+
+    '@keyframes mp-spin': {
+        to: { transform: 'rotate(1turn)' }
+    },
+
+    '@media (max-width: 800px)': {
+        '.multipass-card': {
+            gridTemplateColumns: '1fr',
+            gap: theme.space(4)
+        },
+        '.multipass-card .mp-photo': {
+            gridColumn: '1',
+            gridRow: '2'
+        },
+        '.multipass-card .mp-info': {
+            gridColumn: '1',
+            gridRow: '3'
+        },
+        '.multipass-card .mp-cta': {
+            gridColumn: '1',
+            gridRow: '4',
+            justifySelf: 'start'
+        },
+        '.multipass-card .mp-holo': {
+            width: 90,
+            height: 90
+        }
     }
 });
