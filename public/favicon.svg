@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sci‑fi favicon: neon hexagon with orbit and star -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sci‑fi hexagon icon">
+  <title>Sci‑Fi Hexagon Icon</title>
+  <desc>Neon orange hexagon with orbit and star, suitable as a favicon for a sci‑fi themed portfolio.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer hexagon -->
+    <polygon points="32 4 54 16 54 48 32 60 10 48 10 16" fill="#0b1020" stroke="#ff8c33" stroke-width="2.5"/>
+    <!-- Inner ring -->
+    <circle cx="32" cy="32" r="10" stroke="#ff8c33" stroke-width="2"/>
+    <!-- Orbit lines -->
+    <path d="M20 28c6-8 18-8 24 0" stroke="#ff8c33" stroke-width="2"/>
+    <path d="M20 36c6 8 18 8 24 0" stroke="#ff8c33" stroke-width="2"/>
+    <!-- Satellite dot -->
+    <circle cx="40" cy="24" r="2.5" fill="#ff8c33" stroke="#ff8c33" stroke-width="1"/>
+    <!-- Small star in center -->
+    <path d="M32 22l1.5 3.5 3.8.3-3 2.4.9 3.7-3.2-2-3.2 2 .9-3.7-3-2.4 3.8-.3L32 22z" fill="#ff8c33" stroke="#cc6e00" stroke-width="0.6"/>
+    <!-- Futuristic corner accents -->
+    <path d="M12 18l6 3M52 18l-6 3M12 46l6-3M52 46l-6-3" stroke="#cc6e00" stroke-width="1.4" opacity="0.9"/>
+  </g>
+</svg>
