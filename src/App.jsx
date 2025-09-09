@@ -210,6 +210,7 @@ const App = () => {
             <Background />
 
             <main
+              className="app-main"
               style={{
                 position: 'relative',
                 minHeight: '100vh',
@@ -309,7 +310,7 @@ const App = () => {
 
                 <Card id="kontakt" title="Kontakt">
                   <IlluminatorOverlay />
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: theme.space(4) }}>
+                  <div className="contact-grid">
                     <div>
                       <div>E-Mail: <a href="mailto:joel@maispace.de" style={{ color: 'inherit' }}>joel@maispace.de</a></div>
                       <div>Telefon: <a href="tel:+491737033077" style={{ color: 'inherit' }}>+49 173 7033077</a></div>

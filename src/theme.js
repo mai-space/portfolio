@@ -174,7 +174,8 @@ export const createAppStylesBaseline = (theme) => ({
     '.multipass-card .mp-header': {
         gridColumn: '1 / -1',
         display: 'grid',
-        gridTemplateColumns: 'auto 1fr auto',
+        gridTemplateColumns: 'auto minmax(0, 1fr) auto',
+        gridTemplateAreas: "'label chip id'",
         alignItems: 'center',
         gap: theme.space(3),
         padding: theme.space([2, 3]),
@@ -185,11 +186,17 @@ export const createAppStylesBaseline = (theme) => ({
         fontFamily: "'Protomolecule', system-ui, sans-serif",
         letterSpacing: '0.16em',
         fontSize: '1.35rem',
-        lineHeight: 1
+        lineHeight: 1,
+        gridArea: 'label'
     },
     '.multipass-card .mp-id': {
         fontSize: '0.9rem',
-        opacity: 0.9
+        opacity: 0.9,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        minWidth: 0,
+        gridArea: 'id'
     },
 
     '.multipass-card .mp-chip': {
@@ -199,7 +206,8 @@ export const createAppStylesBaseline = (theme) => ({
         borderRadius: 6,
         border: '1px solid hsla(42, 90%, 60%, 0.8)',
         background: 'repeating-linear-gradient(90deg, hsla(43, 90%, 50%, 0.55) 0 6px, hsla(43, 90%, 40%, 0.55) 6px 12px)',
-        boxShadow: 'inset 0 0 0 2px hsla(43, 90%, 75%, 0.25), 0 0 12px hsla(28, 90%, 50%, 0.2)'
+        boxShadow: 'inset 0 0 0 2px hsla(43, 90%, 75%, 0.25), 0 0 12px hsla(28, 90%, 50%, 0.2)',
+        gridArea: 'chip'
     },
 
     '.multipass-card .mp-photo': {
@@ -308,6 +316,13 @@ export const createAppStylesBaseline = (theme) => ({
         pointerEvents: 'none'
     },
 
+    // Contact grid base styles
+    '.contact-grid': {
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        gap: theme.space(4)
+    },
+
     '@keyframes mp-spin': {
         to: { transform: 'rotate(1turn)' }
     },
@@ -333,6 +348,48 @@ export const createAppStylesBaseline = (theme) => ({
         '.multipass-card .mp-holo': {
             width: 90,
             height: 90
+        },
+        // Multipass header wraps better on small screens
+        '.multipass-card .mp-header': {
+            gridTemplateColumns: 'auto auto minmax(0, 1fr)',
+            gridTemplateAreas: "'label chip id'",
+            rowGap: theme.space(2)
+        },
+        '.multipass-card .mp-label': {
+            fontSize: '1.15rem'
+        },
+        '.multipass-card .mp-id': {
+            fontSize: '0.85rem'
+        },
+        // Contact grid collapses on tablets/phones
+        '.contact-grid': {
+            gridTemplateColumns: '1fr'
+        }
+    },
+
+    // Tighter spacing on small phones
+    '@media (max-width: 600px)': {
+        '.app-main': {
+            padding: `${theme.space(4)} !important`,
+            gap: `${theme.space(4)} !important`
+        },
+        '.card': {
+            padding: `${theme.space(5)} !important`
+        },
+        // Stack Multipass header into two rows on small phones
+        '.multipass-card .mp-header': {
+            gridTemplateColumns: 'auto auto',
+            gridTemplateAreas: "'label chip' 'id id'",
+            alignItems: 'center'
+        },
+        '.multipass-card .mp-chip': {
+            width: 48,
+            height: 32
+        },
+        '.multipass-card .mp-id': {
+            whiteSpace: 'normal',
+            overflow: 'visible',
+            textOverflow: 'clip'
         }
     }
 });
