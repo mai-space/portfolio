@@ -223,6 +223,7 @@ const App = () => {
         <BleepsProvider {...bleepsSettings}>
           <Animator combine manager="stagger" active>
             <Background />
+            <HeaderNav />
 
             <main
               className="app-main"
