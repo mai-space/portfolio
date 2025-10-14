@@ -53,10 +53,10 @@ export const createAppStylesBaseline = (theme) => ({
     },
     body: {
         margin: 0,
-        color: '#F2F2F2', // off-white text
-        backgroundColor: '#0e0e10', // dark grey background
+        color: '#ECECEC',
+        backgroundColor: '#0b0b0d',
         fontFamily:
-            "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif",
+            "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif",
         lineHeight: 1.5,
         textRendering: 'optimizeLegibility',
         WebkitFontSmoothing: 'antialiased',
@@ -67,7 +67,12 @@ export const createAppStylesBaseline = (theme) => ({
     },
     a: {
         color: theme.colors?.primary?.main?.(4) || '#ff9f40',
-        textDecoration: 'none'
+        textDecoration: 'none',
+        transition: 'color 180ms ease, text-decoration-color 180ms ease'
+    },
+    'a:hover': {
+        textDecoration: 'underline',
+        textDecorationColor: theme.colors?.primary?.deco?.(0) || 'rgba(255,159,64,0.6)'
     },
     'img, svg, video, canvas, audio, iframe, embed, object': {
         display: 'block',
@@ -81,6 +86,57 @@ export const createAppStylesBaseline = (theme) => ({
         '--arwes-frames-bg-filter': 'none',
         '--arwes-frames-line-color': '#FFBF80',
         'scroll-behavior': 'smooth'
+    },
+
+    /* Sticky header & navigation */
+    '.site-header': {
+        position: 'sticky',
+        top: 0,
+        zIndex: 10,
+        backdropFilter: 'blur(10px) saturate(120%)',
+        WebkitBackdropFilter: 'blur(10px) saturate(120%)',
+        background: 'linear-gradient(180deg, rgba(14,14,16,0.75), rgba(14,14,16,0.45))',
+        borderBottom: `1px solid ${theme.colors.primary.deco(1)}`
+    },
+    '.site-header .container': {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: theme.space(4),
+        width: 'min(1100px, 100%)',
+        margin: '0 auto',
+        padding: theme.space([3, 6])
+    },
+    '.site-brand': {
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: theme.space(2),
+        fontFamily: "'Protomolecule', system-ui, sans-serif",
+        letterSpacing: '0.12em'
+    },
+    '.site-brand .accent': {
+        color: theme.colors.primary.main(4)
+    },
+    '.site-nav': {
+        display: 'flex',
+        alignItems: 'center',
+        gap: theme.space(4)
+    },
+    '.site-nav a': {
+        color: 'inherit',
+        opacity: 0.9
+    },
+    '.site-nav a:hover': {
+        opacity: 1
+    },
+    '.site-cta': {
+        display: 'inline-block',
+        padding: theme.space([2, 4]),
+        border: `1px solid ${theme.colors.primary.deco(1)}`,
+        borderRadius: 12,
+        background: 'linear-gradient(180deg, rgba(14,14,16,0.72), rgba(14,14,16,0.56))',
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}`,
+        color: 'inherit'
     },
     '.arwes-react-frames-framesvg': {
         '--arwes-frames-bg-color': 'transparent',
@@ -103,7 +159,7 @@ export const createAppStylesBaseline = (theme) => ({
         borderRadius: 12,
         backdropFilter: 'blur(8px) saturate(115%)',
         WebkitBackdropFilter: 'blur(8px) saturate(115%)',
-        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}, 0 0 12px 0 ${theme.colors.primary.deco(2)}`,
+        boxShadow: `inset 0 0 0 1px ${theme.colors.primary.deco(2)}`,
         transition: 'box-shadow 200ms ease, border-color 200ms ease, transform 100ms ease',
         textDecoration: 'none'
     },
@@ -144,6 +200,25 @@ export const createAppStylesBaseline = (theme) => ({
     '.neo-chip:focus-visible': {
         outline: `2px dashed ${theme.colors.primary.main(4)}`,
         outlineOffset: 2
+    },
+
+    /* Generic card with cut corners */
+    '.card': {
+        position: 'relative',
+        overflow: 'hidden',
+        clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)',
+        boxShadow: `0 10px 40px rgba(0,0,0,0.35), inset 0 0 0 1px ${theme.colors.primary.deco(2)}`,
+        transition: 'transform 120ms ease, box-shadow 200ms ease'
+    },
+    '.card::after': {
+        content: '""',
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+        background: `linear-gradient(180deg, transparent, rgba(255,191,128,0.04))`
+    },
+    '.card:hover': {
+        boxShadow: `0 14px 48px rgba(0,0,0,0.45), inset 0 0 0 1px ${theme.colors.primary.deco(1)}`
     },
 
     /* Multipass (Fifth Element inspired) hero card */
@@ -321,6 +396,11 @@ export const createAppStylesBaseline = (theme) => ({
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gap: theme.space(4)
+    },
+
+    // Anchor offsets to avoid header overlap
+    'section[id]': {
+        scrollMarginTop: '84px'
     },
 
     '@keyframes mp-spin': {
