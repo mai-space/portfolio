@@ -5,7 +5,6 @@ import {
   Animator,
   BleepsProvider,
   GridLines,
-  Dots,
   MovingLines,
   useBleeps,
   BleepsOnAnimator,
@@ -56,12 +55,29 @@ const Background = () => (
       zIndex: 0
     }}
   >
-    <GridLines lineColor={theme.colors.primary.deco(0)} />
-    <Dots color={theme.colors.primary.deco(1)} />
+    <GridLines lineColor={'hsla(28, 90%, 60%, 0.12)'} />
     <div style={{ position: 'absolute', inset: 0, transform: 'scaleY(-1)' }}>
-      <MovingLines lineColor={theme.colors.primary.deco(2)} />
+      <MovingLines lineColor={'hsla(28, 90%, 60%, 0.18)'} />
     </div>
   </div>
+);
+
+const HeaderNav = () => (
+  <header className="site-header">
+    <div className="container">
+      <a href="#" className="site-brand" aria-label="Startseite">
+        <span>JOEL</span>
+        <span className="accent">MAI</span>
+      </a>
+      <nav className="site-nav" aria-label="Hauptnavigation">
+        <a href="#ueber-mich">Über mich</a>
+        <a href="#skills">Skills</a>
+        <a href="#erfahrung">Erfahrung</a>
+        <a href="#ausbildung">Ausbildung</a>
+        <a href="#kontakt" className="site-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
 );
 
 const Card = ({ title, children, onClick, id }) => {
@@ -83,7 +99,6 @@ const Card = ({ title, children, onClick, id }) => {
           textAlign: 'left',
           cursor: onClick ? 'pointer' : 'default',
           color: 'inherit',
-          border: `1px solid ${theme.colors.primary.deco(1)}`,
           background: 'linear-gradient(180deg, rgba(14,14,16,0.72), rgba(14,14,16,0.56))',
           backdropFilter: 'blur(8px) saturate(115%)',
           WebkitBackdropFilter: 'blur(8px) saturate(115%)'
@@ -208,6 +223,7 @@ const App = () => {
         <BleepsProvider {...bleepsSettings}>
           <Animator combine manager="stagger" active>
             <Background />
+            <HeaderNav />
 
             <main
               className="app-main"
@@ -227,12 +243,10 @@ const App = () => {
 
               <section style={{ width: 'min(1100px, 100%)', margin: '0 auto' }}>
                 <Card id="ueber-mich" title="ÜBeR MICH">
-                    <IlluminatorOverlay />
                   Ich erfasse komplexe Zusammenhänge schnell und zerlege sie in klare, lösbare Schritte. Dabei behalte ich stets den Überblick über das große Ganze und sorge dafür, dass Projekte zielgerichtet und effizient umgesetzt werden. Neben meiner technischen Expertise lege ich Wert darauf, Kollegen zu unterstützen und Kunden verständlich durch den Entwicklungsprozess zu begleiten. Mein Anspruch ist es, Anwendungen nicht nur funktional, sondern auch durchdacht, nachhaltig und barrierefrei zu gestalten.
                 </Card>
 
                 <Card id="skills" title="SKiLLS">
-                    <IlluminatorOverlay />
                   <div className="chip-wrap">
                     {['Git','PHP','JavaScript','TypeScript','SCSS','LESS','CSS','Fluid','Twig','Handlebars','HTML','Bash','Python','Kotlin','Java','SQL','NoSQL'].map(s => (
                       <span key={s} className="neo-chip">{s}</span>
@@ -241,7 +255,6 @@ const App = () => {
                 </Card>
 
                 <Card id="erfahrung" title="eRFAHRUNG">
-                    <IlluminatorOverlay />
                   <div style={{ display: 'grid', gap: theme.space(4) }}>
                     <div>
                       <strong>Senior Full Stack Entwickler</strong>
@@ -301,7 +314,6 @@ const App = () => {
                 </Card>
 
                 <Card id="ausbildung" title="aUSBILDUNG">
-                    <IlluminatorOverlay />
                   <ul>
                     <li>Medieninformatik B.Sc. — Technische Hochschule Köln (2023), Note: 2,3</li>
                     <li>Hochschulreife — Europagymnasium Kerpen (2016), Note: 2,3</li>
@@ -309,7 +321,6 @@ const App = () => {
                 </Card>
 
                 <Card id="kontakt" title="Kontakt">
-                  <IlluminatorOverlay />
                   <div className="contact-grid">
                     <div>
                       <div>E-Mail: <a href="mailto:joel@maispace.de" style={{ color: 'inherit' }}>joel@maispace.de</a></div>
